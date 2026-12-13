@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecartament — assumptions &amp; data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">
+    <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 2v16M9 2v16" stroke="#ECE8DF" stroke-width="2"/><path d="M14 2v16M24 2v16" stroke="#D2783F" stroke-width="2"/><path d="M0 6h11M0 14h11M12 6h14M12 14h14" stroke="#ECE8DF" stroke-width="1" opacity=".45"/></svg>
+    <span>ECARTAMENT</span>
+  </a>
+  <nav aria-label="Sections"><a href="index.html">Scenarios</a><a class="on" href="assumptions.html">Assumptions <span class="amp">&amp;</span> data</a><a href="brief.html">Policy brief</a></nav>
+  <div class="top-right"><span class="mono dim" id="runInfo"></span></div>
+</header>
+
+<div class="ed-layout">
+  <main class="ed-main">
+    <div class="ed-intro">
+      <span class="label">ASSUMPTIONS REGISTER</span>
+      <h1>Every number in the model can be changed here.</h1>
+      <p class="muted">Change any value, then press “Save and recalculate”. Changed values are highlighted until you save.</p>
+    </div>
+
+    <section aria-labelledby="h-seg">
+      <div class="ed-bar">
+        <h2 id="h-seg">SEGMENTS</h2>
+        <label class="search"><span class="sr">Search segments</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+          <input id="q" type="search" placeholder="Search: Ungheni, M3, port…">
+        </label>
+        <div class="seg seg-f" role="group" aria-label="Filter by mode" id="modeF">
+          <button type="button" data-m="" aria-pressed="true">All</button>
+          <button type="button" data-m="rail" aria-pressed="false">Rail</button>
+          <button type="button" data-m="road" aria-pressed="false">Road</button>
+          <button type="button" data-m="water" aria-pressed="false">Danube</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="ed-tbl">
+          <thead><tr>
+            <th scope="col">ID</th><th scope="col">Segment</th><th scope="col">Mode</th>
+            <th scope="col" class="r">Capacity, t/day</th>
+            <th scope="col">Utilisation, intact network</th>
+            <th scope="col" class="r">Protection cost, €M</th>
+          </tr></thead>
+          <tbody id="segBody"></tbody>
+        </table>
+      </div>
+      <p class="small dim">Utilisation shows how full each segment is on the intact network. Above 95% is a bottleneck. Ports in Ukraine and Romania are outside Moldova’s control, so they are never cut or protected in the model.</p>
+    </section>
+
+    <section aria-labelledby="h-dem">
+      <div class="ed-bar"><h2 id="h-dem">TRANSPORT DEMAND</h2><span class="mono small dim" id="demTotal"></span></div>
+      <div class="tbl-wrap">
+        <table class="ed-tbl">
+          <thead><tr>
+            <th scope="col">Commodity</th><th scope="col">From</th><th scope="col">To</th>
+            <th scope="col" class="r">Demand, t/day</th><th scope="col" class="r">Delivered, intact network</th>
+          </tr></thead>
+          <tbody id="demBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-pri">
+      <div class="ed-bar"><h2 id="h-pri">DELIVERY PRIORITY</h2></div>
+      <div class="pri">
+        <p class="muted">When capacity runs short, the model delivers the higher-weighted commodities first. A weight of 3 means one undelivered tonne of that commodity counts as much as 3 tonnes of a weight-1 commodity. Scale: 1–10.</p>
+        <div class="pri-list" id="priBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="ed-side" aria-label="Run">
+    <section class="ed-run">
+      <h2>PROTECTION BUDGET</h2>
+      <label class="numf big"><span class="sr">Protection budget in millions of euros</span><span class="mono">€</span><input id="budget" type="text" inputmode="decimal" autocomplete="off"><span>M</span></label>
+      <div class="row-between"><span class="muted" id="dirty">No changes</span><button type="button" class="link-btn" id="resetBtn" disabled>Discard</button></div>
+      <button type="button" class="run-btn" id="runBtn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+        <span id="runLabel">Save and recalculate</span>
+      </button>
+      <p class="small dim">Recalculating takes a few seconds.</p>
+      <p class="err" id="err" role="alert" hidden></p>
+    </section>
+
+    <section aria-live="polite">
+      <div class="sec-head rule"><h2>RESULT</h2><span class="mono small dim" id="resStamp"></span></div>
+      <table class="res-tbl">
+        <thead><tr><th scope="col">Links cut</th><th scope="col" class="r">Unprotected</th><th scope="col" class="r">Protected</th><th scope="col" class="r">Cost</th></tr></thead>
+        <tbody id="resBody"></tbody>
+      </table>
+      <p class="small muted" id="resBase"></p>
+      <a class="map-link" href="index.html">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 3.5 5.5 2l5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5zM5.5 2v10.5M10.5 3.5V14"/></svg>
+        View on the map
+      </a>
+    </section>
+
+  </aside>
+</div>
+
+<script src="data.js"></script>
+<script src="assumptions.js"></script>
+</body>
+</html>

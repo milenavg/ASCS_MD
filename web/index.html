@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecartament — scenario workbench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">
+    <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 2v16M9 2v16" stroke="#ECE8DF" stroke-width="2"/><path d="M14 2v16M24 2v16" stroke="#D2783F" stroke-width="2"/><path d="M0 6h11M0 14h11M12 6h14M12 14h14" stroke="#ECE8DF" stroke-width="1" opacity=".45"/></svg>
+    <span>ECARTAMENT</span>
+  </a>
+  <nav aria-label="Sections"><a class="on" href="index.html">Scenarios</a><a href="assumptions.html">Assumptions <span class="amp">&amp;</span> data</a><a href="brief.html">Policy brief</a></nav>
+  <div class="top-right">
+    <span class="mono dim" id="runInfo"></span>
+    <span class="chip-warn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1.8 15 14H1z"/><path d="M8 6.5v3.5M8 11.8v.4"/></svg>Estimated data</span>
+  </div>
+</header>
+
+<div class="titlebar">
+  <h1>Moldova’s freight lifeline — what if key links are cut?</h1>
+  <p class="sub">A bridge, a rail line, a border crossing or the port can be put out of action by sabotage, a flood or an accident. This tool finds which losses would hurt freight the most, and where a limited protection budget saves the most tonnes.</p>
+  <ol class="howto" aria-label="How to read the map">
+    <li><b>1</b><span>Choose how many links are cut at the same time.</span></li>
+    <li><b>2</b><span>The <span class="sw-cut"></span> orange links are the worst ones to lose. Thicker lines carry more tonnes per day.</span></li>
+    <li><b>3</b><span>Press “Apply protection” to see how much freight it saves. Click any line for details.</span></li>
+  </ol>
+</div>
+
+<main class="layout">
+  <aside class="controls" aria-label="Parameters">
+    <section>
+      <h2>LINKS CUT</h2>
+      <p class="muted">How many links fail at the same time? The tool tries every combination and shows the one that hurts most.</p>
+      <div class="seg" role="group" aria-label="Number of links cut" id="kGroup"></div>
+    </section>
+    <section>
+      <h2>PROTECTION</h2>
+      <div class="row-between"><span class="muted">Budget</span><span class="mono strong" id="budgetL">€20.0M</span></div>
+      <div class="meter"><div id="spend"></div></div>
+      <div class="row-between mono small dim"><span id="spendL">allocated €0.0M</span><span id="leftL">left €20.0M</span></div>
+      <button type="button" class="toggle" id="hBtn" aria-pressed="false">
+        <span class="t-l"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1.5 13.5 3.5v4.2c0 3.2-2.3 5.6-5.5 6.8-3.2-1.2-5.5-3.6-5.5-6.8V3.5z"/><path class="chk" d="m5.6 8 1.7 1.7L10.6 6.4"/></svg><span id="hLabel">Apply protection</span></span>
+      </button>
+      <span class="mono small dim" id="hIds"></span>
+    </section>
+    <section>
+      <h2>LEGEND</h2>
+      <div class="legend">
+        <svg width="40" height="10" aria-hidden="true"><path d="M2 5h36" stroke="#23486A" stroke-width="3.5"/></svg><span>Railway</span>
+        <svg width="40" height="10" aria-hidden="true"><path d="M2 5h36" stroke="#23486A" stroke-width="3" stroke-dasharray="7 4"/></svg><span>Road (M, R)</span>
+        <svg width="40" height="10" aria-hidden="true"><path d="M2 5h36" stroke="#3A7CA5" stroke-width="3.5"/></svg><span>Waterway, Danube</span>
+        <svg width="40" height="12" aria-hidden="true"><path d="M2 6h36" stroke="#C8501F" stroke-width="3" stroke-dasharray="3 5"/><path d="m16 2 8 8m0-8-8 8" stroke="#C8501F" stroke-width="2"/></svg><span>Cut (worst case)</span>
+        <svg width="40" height="12" aria-hidden="true"><path d="M2 6h36" stroke="#1A1C1B" stroke-width="9"/><path d="M2 6h36" stroke="#F9F7F2" stroke-width="5"/><path d="M2 6h36" stroke="#23486A" stroke-width="3"/></svg><span>Protected</span>
+        <svg width="40" height="10" aria-hidden="true"><path d="M2 5h36" stroke="#8F897C" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/></svg><span>Uncertain transit (Transnistria)</span>
+        <svg width="40" height="14" aria-hidden="true"><circle cx="20" cy="7" r="5.5" fill="#F9F7F2" stroke="#1A1C1B" stroke-width="1.5"/><path d="M20 1.5a5.5 5.5 0 0 1 0 11z" fill="#1A1C1B"/></svg><span>Gauge break 1520/1435</span>
+        <svg width="40" height="14" aria-hidden="true"><rect x="16" y="3" width="8" height="8" fill="#F9F7F2" stroke="#1A1C1B" stroke-width="1.5"/></svg><span>Border crossing</span>
+      </div>
+    </section>
+  </aside>
+
+  <section class="center" aria-label="Flow map">
+    <div class="mapwrap">
+      <div id="map" role="region" aria-label="Map of Moldova’s freight network"></div>
+      <div class="hero" aria-live="polite">
+        <span class="kicker" id="kicker"></span>
+        <div class="hero-num"><span class="mono" id="hero"></span><span class="mono unit">t/day</span></div>
+        <span class="muted"><b class="mono cut" id="drop"></b> vs <span class="mono" id="baseL"></span> t/day on the intact network</span>
+        <span class="worst" id="worst"></span>
+      </div>
+    </div>
+    <div class="verdict">
+      <div class="row-between wrap"><span class="label" id="vLabel"></span><span class="muted">Protection saves <b class="mono" id="rec"></b> · <span class="mono" id="perM"></span></span></div>
+      <div class="vbar" aria-hidden="true">
+        <div class="track"></div><div class="fill-a" id="vA"></div><div class="fill-g" id="vG"></div>
+        <div class="pin-a mono" id="pA"></div><div class="pin-h mono" id="pH"></div>
+        <div class="ref" id="ref"></div><div class="ref-l mono" id="refL"></div>
+      </div>
+      <div class="vlegend"><span><i class="sq cut-bg"></i>Worst case, unprotected</span><span><i class="sq ink-bg"></i><span id="gainL">Saved by protection</span></span><span><i class="ln"></i>Intact network</span><span>Full bar = total demand</span></div>
+    </div>
+  </section>
+
+  <aside class="ledger" aria-label="Results">
+    <section>
+      <div class="sec-head rule"><h2>WORST LINKS TO LOSE</h2><span class="mono small dim">loss, t/day</span></div>
+      <div id="cuts"></div>
+    </section>
+    <section>
+      <div class="sec-head rule"><h2>BY COMMODITY</h2><span class="mono small dim">delivered / demand</span></div>
+      <div id="coms" class="coms"></div>
+      <span class="small dim">Grey: delivered on the intact network.</span>
+    </section>
+    <section>
+      <div class="sec-head rule"><h2>RECOMMENDED PROTECTION</h2><span class="mono small" id="setState">not applied</span></div>
+      <div id="hard"></div>
+      <div class="row-between total"><span>Total</span><span class="mono" id="hardTotal"></span></div>
+      <p class="small dim" id="hardNote" style="margin-top:8px"></p>
+    </section>
+  </aside>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="routes.js"></script>
+<script src="results.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

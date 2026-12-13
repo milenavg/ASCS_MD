@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ecartament-web",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["tools/server.py", "8765"],
+      "port": 8765
+    }
+  ]
+}

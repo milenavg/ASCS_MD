@@ -1,0 +1,346 @@
+{
+  "_note": "ILLUSTRATIVE inputs for the hackathon. Replace with verified data (CFM, National Bureau of Statistics, Customs Service, Port of Giurgiulești). Units: tonnes/day, €M, €/t·km.",
+  "budget_meur": 30.0,
+  "k_values": [
+    1,
+    2,
+    3
+  ],
+  "unmet_penalty": 1000.0,
+  "_priority_note": "Weight on undelivered cargo: higher = delivered first when capacity runs short.",
+  "priority": {
+    "petrol": 3,
+    "cereale": 2,
+    "general": 1
+  },
+  "cost_per_tkm": {
+    "rail": 0.03,
+    "road": 0.09,
+    "water": 0.012
+  },
+  "transshipment_cost_per_t": 4.0,
+  "edges": {
+    "p1": {
+      "a": "GIU",
+      "b": "SUL",
+      "mode": "water",
+      "cap": 14000,
+      "harden_meur": 7.2,
+      "harden_what": "Backup oil berth and port perimeter protection at Giurgiulești"
+    },
+    "p2": {
+      "a": "REN",
+      "b": "SUL",
+      "mode": "water",
+      "cap": 2500,
+      "external": true
+    },
+    "p3": {
+      "a": "GAL",
+      "b": "SUL",
+      "mode": "water",
+      "cap": 3500,
+      "external": true
+    },
+    "r1": {
+      "a": "OCN",
+      "b": "BAL",
+      "mode": "rail",
+      "cap": 5000,
+      "harden_meur": 4.0,
+      "harden_what": "Protect bridges and traction substations Ocnița–Bălți"
+    },
+    "r2": {
+      "a": "BAL",
+      "b": "UNG",
+      "mode": "rail",
+      "cap": 6000,
+      "harden_meur": 4.5,
+      "harden_what": "Protect bridges Bălți–Ungheni"
+    },
+    "r3": {
+      "a": "UNG",
+      "b": "CHI",
+      "mode": "rail",
+      "cap": 9000,
+      "harden_meur": 6.0,
+      "harden_what": "Passing loop at Strășeni and bridge protection"
+    },
+    "r4": {
+      "a": "CHI",
+      "b": "BEN",
+      "mode": "rail",
+      "cap": 6000,
+      "harden_meur": 4.0,
+      "harden_what": "Protect the Chișinău–Bulboaca line"
+    },
+    "r13": {
+      "a": "BEN",
+      "b": "ODE",
+      "mode": "rail",
+      "cap": 0,
+      "uncertain": true
+    },
+    "r5": {
+      "a": "CHI",
+      "b": "BAS",
+      "mode": "rail",
+      "cap": 6000,
+      "harden_meur": 5.0,
+      "harden_what": "Protect the Chișinău–Căinari–Basarabeasca line"
+    },
+    "r6": {
+      "a": "BAS",
+      "b": "CEA",
+      "mode": "rail",
+      "cap": 6500,
+      "harden_meur": 3.5,
+      "harden_what": "Protect the Basarabeasca–Ceadîr-Lunga line"
+    },
+    "r7": {
+      "a": "CEA",
+      "b": "GIU",
+      "mode": "rail",
+      "cap": 8000,
+      "harden_meur": 6.5,
+      "harden_what": "Protect bridges Ceadîr-Lunga–Giurgiulești"
+    },
+    "r8": {
+      "a": "CAH",
+      "b": "GIU",
+      "mode": "rail",
+      "cap": 3500,
+      "gauge_break": true,
+      "harden_meur": 3.0,
+      "harden_what": "Protect the Cahul–Giurgiulești line"
+    },
+    "r10": {
+      "a": "UNG",
+      "b": "IAS",
+      "mode": "rail",
+      "cap": 7500,
+      "gauge_break": true,
+      "harden_meur": 6.5,
+      "harden_what": "Second 1520/1435 transshipment track at Ungheni"
+    },
+    "r11": {
+      "a": "GIU",
+      "b": "GAL",
+      "mode": "rail",
+      "cap": 3500,
+      "gauge_break": true,
+      "harden_meur": 4.0,
+      "harden_what": "Backup transshipment capacity at Giurgiulești"
+    },
+    "r12": {
+      "a": "GIU",
+      "b": "REN",
+      "mode": "rail",
+      "cap": 3000,
+      "harden_meur": 3.0,
+      "harden_what": "Protect the Giurgiulești–Reni rail link"
+    },
+    "d1": {
+      "a": "CHI",
+      "b": "LEU",
+      "mode": "road",
+      "cap": 9000,
+      "harden_meur": 8.0,
+      "harden_what": "Bridge bypasses on the M1"
+    },
+    "d2": {
+      "a": "SCU",
+      "b": "UNG",
+      "mode": "road",
+      "cap": 3000,
+      "harden_meur": 2.5,
+      "harden_what": "Widen the Sculeni–Ungheni road"
+    },
+    "d3": {
+      "a": "CHI",
+      "b": "COM",
+      "mode": "road",
+      "cap": 6000,
+      "harden_meur": 5.0,
+      "harden_what": "Bridge bypasses on the northern M3"
+    },
+    "d4": {
+      "a": "COM",
+      "b": "GIU",
+      "mode": "road",
+      "cap": 6500,
+      "harden_meur": 4.7,
+      "harden_what": "Bypass for the M3 bridge at Vulcănești"
+    },
+    "d5": {
+      "a": "CHI",
+      "b": "PAL",
+      "mode": "road",
+      "cap": 4000,
+      "harden_meur": 4.5,
+      "harden_what": "Protect bridges on the R30"
+    },
+    "d6": {
+      "a": "PAL",
+      "b": "ODE",
+      "mode": "road",
+      "cap": 4000
+    },
+    "d7": {
+      "a": "OTA",
+      "b": "BAL",
+      "mode": "road",
+      "cap": 3500,
+      "harden_meur": 3.5,
+      "harden_what": "Protect the Otaci–Bălți road"
+    },
+    "d8": {
+      "a": "GIU",
+      "b": "GAL",
+      "mode": "road",
+      "cap": 4500,
+      "harden_meur": 5.5,
+      "harden_what": "Second road bridge Giurgiulești–Galați"
+    },
+    "d9": {
+      "a": "SCU",
+      "b": "IAS",
+      "mode": "road",
+      "cap": 3000,
+      "harden_meur": 2.0,
+      "harden_what": "Second Prut bridge at Sculeni"
+    },
+    "d10": {
+      "a": "LEU",
+      "b": "HUS",
+      "mode": "road",
+      "cap": 9000,
+      "harden_meur": 3.0,
+      "harden_what": "Second Prut bridge at Leușeni–Albița"
+    }
+  },
+  "products": {
+    "cereale": {
+      "name": "Grain and oilseeds",
+      "dir": "export"
+    },
+    "petrol": {
+      "name": "Petroleum products",
+      "dir": "import"
+    },
+    "general": {
+      "name": "General cargo and containers",
+      "dir": "both ways"
+    }
+  },
+  "demands": [
+    {
+      "p": "cereale",
+      "o": "BAL",
+      "d": "SUL",
+      "t": 4000
+    },
+    {
+      "p": "cereale",
+      "o": "BAL",
+      "d": "IAS",
+      "t": 2000
+    },
+    {
+      "p": "cereale",
+      "o": "CHI",
+      "d": "SUL",
+      "t": 3000
+    },
+    {
+      "p": "cereale",
+      "o": "COM",
+      "d": "SUL",
+      "t": 2600
+    },
+    {
+      "p": "cereale",
+      "o": "CAH",
+      "d": "SUL",
+      "t": 1500
+    },
+    {
+      "p": "cereale",
+      "o": "CEA",
+      "d": "GAL",
+      "t": 1500
+    },
+    {
+      "p": "petrol",
+      "o": "SUL",
+      "d": "CHI",
+      "t": 5000
+    },
+    {
+      "p": "petrol",
+      "o": "SUL",
+      "d": "BAL",
+      "t": 1800
+    },
+    {
+      "p": "petrol",
+      "o": "SUL",
+      "d": "COM",
+      "t": 1000
+    },
+    {
+      "p": "petrol",
+      "o": "GAL",
+      "d": "CHI",
+      "t": 1000
+    },
+    {
+      "p": "petrol",
+      "o": "ODE",
+      "d": "CHI",
+      "t": 1000
+    },
+    {
+      "p": "general",
+      "o": "HUS",
+      "d": "CHI",
+      "t": 4000
+    },
+    {
+      "p": "general",
+      "o": "CHI",
+      "d": "HUS",
+      "t": 2500
+    },
+    {
+      "p": "general",
+      "o": "IAS",
+      "d": "BAL",
+      "t": 1500
+    },
+    {
+      "p": "general",
+      "o": "IAS",
+      "d": "CHI",
+      "t": 2000
+    },
+    {
+      "p": "general",
+      "o": "ODE",
+      "d": "CHI",
+      "t": 1500
+    },
+    {
+      "p": "general",
+      "o": "GAL",
+      "d": "CAH",
+      "t": 1000
+    },
+    {
+      "p": "general",
+      "o": "SUL",
+      "d": "CHI",
+      "t": 1500
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecartament — policy brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="nota-page">
+<header class="top no-print">
+  <a class="brand" href="index.html">
+    <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 2v16M9 2v16" stroke="#ECE8DF" stroke-width="2"/><path d="M14 2v16M24 2v16" stroke="#D2783F" stroke-width="2"/><path d="M0 6h11M0 14h11M12 6h14M12 14h14" stroke="#ECE8DF" stroke-width="1" opacity=".45"/></svg>
+    <span>ECARTAMENT</span>
+  </a>
+  <nav aria-label="Sections"><a href="index.html">Scenarios</a><a href="assumptions.html">Assumptions <span class="amp">&amp;</span> data</a><a class="on" href="brief.html">Policy brief</a></nav>
+  <div class="top-right"><span class="mono dim" id="runInfo"></span></div>
+</header>
+
+<div class="nota-tools no-print">
+  <div class="nt-group">
+    <span class="label">SCENARIO</span>
+    <div class="seg seg-f" role="group" aria-label="Number of links cut" id="kGroup"></div>
+  </div>
+  <p class="small muted nt-hint">Always reflects the latest results. You can click the recipient and the brief number to edit them.</p>
+  <button type="button" class="run-btn nt-print" id="printBtn">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6V1.5h8V6M4 12H2.5V6h11v6H12M4 9.5h8v5H4z"/></svg>
+    Print / save as PDF
+  </button>
+</div>
+
+<article class="sheet" id="sheet" aria-live="polite"></article>
+
+<script src="data.js"></script>
+<script src="results.js"></script>
+<script src="brief.js"></script>
+</body>
+</html>
